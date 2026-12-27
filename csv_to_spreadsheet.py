@@ -70,7 +70,7 @@ def build_workbook(games, table, weights, args):
                    float(r.mu), float(r.sigma),
                    f"=1500+40*(F{row}-25)",
                    f"=1500+40*((F{row}-3*G{row})-25)"])
-        ws.cell(row=row, column=1, value=f"=RANK(H{row},$H$2:$H${len(table) + 1},0)")
+        ws.cell(row=row, column=1, value=f"=RANK(I{row},$I$2:$I${len(table) + 1},0)")
     last = len(table) + 1
     style_header(ws)
     for row in ws.iter_rows(min_row=2, max_row=last):
@@ -155,7 +155,7 @@ def main():
                else mtm.margin_weights(games, args.clip_low, args.clip_high))
     table = mtm.rate_all(games, args.clip_low, args.clip_high, args.east_weight,
                          args.min_hanchans, weighted=not args.no_weights)
-    table = table.sort_values("elo", ascending=False).reset_index(drop=True)
+    table = table.sort_values("conservative§", ascending=False).reset_index(drop=True)
 
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.csv[0])), "ratings.xlsx")
     build_workbook(games, table, weights, args).save(out)
