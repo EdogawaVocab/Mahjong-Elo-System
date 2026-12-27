@@ -155,7 +155,7 @@ def main():
                else mtm.margin_weights(games, args.clip_low, args.clip_high))
     table = mtm.rate_all(games, args.clip_low, args.clip_high, args.east_weight,
                          args.min_hanchans, weighted=not args.no_weights)
-    table = table.sort_values("conservative§", ascending=False).reset_index(drop=True)
+    table = table.sort_values("conservative", ascending=False).reset_index(drop=True)
 
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.csv[0])), "ratings.xlsx")
     build_workbook(games, table, weights, args).save(out)
