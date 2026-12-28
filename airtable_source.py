@@ -63,6 +63,7 @@ def records_to_games(game_records, player_names):
         try:
             names = [player_names[f[f"{p} place name"][0]] for p in PLACES]
             scores = [float(f[f"{p} place"]) for p in PLACES]
+            chombos = [int(f.get(f"{p} chombos", 0) or 0) for p in PLACES]
             t = pd.to_datetime(f["Timestamp"], utc=True).tz_localize(None)   # stored as UTC
             rows.append((t, rec["id"], f["Game length"], names, scores))
         except (KeyError, IndexError, TypeError, ValueError):
@@ -73,7 +74,7 @@ def records_to_games(game_records, player_names):
     for gi, (t, _, length, names, scores) in enumerate(rows):
         # every anonymous seat becomes its own one-off player
         names = [f"anon_{gi}_{i}" if _ANON.match(n) else n for i, n in enumerate(names)]
-        games.append(Game(t, length, names, scores))
+        games.append(Game(t, length, names, scores, chombos))
     return games, skipped
 
 

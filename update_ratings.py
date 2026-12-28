@@ -79,8 +79,10 @@ def main():
         print(f"Warning: skipped {len(skipped)} incomplete Airtable rows: {', '.join(skipped[:5])}"
               + (" ..." if len(skipped) > 5 else ""))
 
-    weights = mtm.margin_weights(games, args.clip_low, args.clip_high)
-    table = mtm.rate_all(games, args.clip_low, args.clip_high, args.east_weight, args.min_hanchans)
+    rated_games = mtm.apply_chombo_penalties(games, penalty=mtm.CHOMBO_PENALTY)
+
+    weights = mtm.margin_weights(rated_games, args.clip_low, args.clip_high)
+    table = mtm.rate_all(rated_games, args.clip_low, args.clip_high, args.east_weight, args.min_hanchans)
     table = table.sort_values("conservative", ascending=False).reset_index(drop=True)
 
     players = [{"name": r.player, "rank": i + 1, "games": int(r.games), "hanchans": float(r.hanchans),
