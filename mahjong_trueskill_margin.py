@@ -43,7 +43,7 @@ _ANON = re.compile(r"^\((non|not) ?uw\)(\s*\[username\])?$", re.I)   # placehold
 MU0, SIGMA0 = 25.0, 25.0 / 3
 BETA, TAU = 25.0 / 3, 25.0 / 300
 SIGMA_FLOOR = 0.5
-CHOMBO_PENALTY = 8000.0
+CHOMBO_PENALTY = 30000.0
 
 
 @dataclass
