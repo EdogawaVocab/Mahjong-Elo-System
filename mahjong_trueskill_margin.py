@@ -85,7 +85,7 @@ def load_games(paths):
                         chombos))
     raw.sort(key=lambda x: (x[0], x[1], x[2]))
     games = []
-    for gi, (t, _, _, length, names, scores) in enumerate(raw):
+    for gi, (t, _, _, length, names, scores, chombos) in enumerate(raw):
         # every anonymous seat becomes its own one-off player
         names = [f"anon_{gi}_{i}" if _ANON.match(n) else n for i, n in enumerate(names)]
         games.append(Game(t, length, names, scores, chombos))

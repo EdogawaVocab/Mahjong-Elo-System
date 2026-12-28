@@ -37,11 +37,13 @@ def _get_page(base_id, table, token, params):
     raise RuntimeError("Airtable kept rate-limiting the request (HTTP 429).")
 
 
-def fetch_records(base_id, table, token, params=None):
+def fetch_records(base_id, table, token, params=None, view = None):
     """All records of a table, following Airtable's pagination."""
     records, offset = [], None
     while True:
         p = dict(params or {})
+        if view:
+            p["view"] = view
         if offset:
             p["offset"] = offset
         page = _get_page(base_id, table, token, p)
@@ -65,25 +67,26 @@ def records_to_games(game_records, player_names):
             scores = [float(f[f"{p} place"]) for p in PLACES]
             chombos = [int(f.get(f"{p} chombos", 0) or 0) for p in PLACES]
             t = pd.to_datetime(f["Timestamp"], utc=True).tz_localize(None)   # stored as UTC
-            rows.append((t, rec["id"], f["Game length"], names, scores))
+            rows.append((t, rec["id"], f["Game length"], names, scores, chombos))
         except (KeyError, IndexError, TypeError, ValueError):
             skipped.append(rec["id"])
     rows.sort(key=lambda r: (r[0], r[1]))
 
     games = []
-    for gi, (t, _, length, names, scores) in enumerate(rows):
+    for gi, (t, _, length, names, scores, chombos) in enumerate(rows):
         # every anonymous seat becomes its own one-off player
         names = [f"anon_{gi}_{i}" if _ANON.match(n) else n for i, n in enumerate(names)]
         games.append(Game(t, length, names, scores, chombos))
     return games, skipped
 
 
-def fetch_games(base_id=None, token=None, games_table="Games", players_table="Players"):
+def fetch_games(base_id=None, token=None, games_table="Games", players_table="Players", view = None):
     """Downloads players and games from Airtable. Returns (games, ids of skipped incomplete rows)."""
     base_id = base_id or os.environ["AIRTABLE_BASE_ID"]
     token = token or os.environ["AIRTABLE_TOKEN"]
     players = {r["id"]: str(r["fields"].get("Name", "")).strip()
                for r in fetch_records(base_id, players_table, token)}
     recs = fetch_records(base_id, games_table, token,
-                         {"sort[0][field]": "Timestamp", "sort[0][direction]": "asc"})
+                         {"sort[0][field]": "Timestamp", "sort[0][direction]": "asc"}, view = view)
+    
     return records_to_games(recs, players)

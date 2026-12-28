@@ -64,6 +64,8 @@ def main():
     ap.add_argument("--clip-low", type=float, default=0.5)
     ap.add_argument("--clip-high", type=float, default=1.5)
     ap.add_argument("--east-weight", type=float, default=1.0)
+    ap.add_argument("--airtable-view", default=None, help="optional Airtable view name or ID (e.g. 'Detailed view')")
+
     args = ap.parse_args()
     args.sort_by, args.no_weights = "conservative", False     # what build_workbook expects
 
@@ -72,7 +74,7 @@ def main():
         skipped = []
     else:
         import airtable_source
-        games, skipped = airtable_source.fetch_games()
+        games, skipped = airtable_source.fetch_games(view=args.airtable_view)
     if not games:
         sys.exit("No games found.")
     if skipped:
