@@ -1,4 +1,149 @@
 {
-  "generated_at": "2026-12-28T15:17:36+00:00",
-  "changes": []
+  "generated_at": "2026-12-28T15:34:14+00:00",
+  "changes": [
+    {
+      "name": "May Bak",
+      "new": false,
+      "conservative_before": 1426.6089181094098,
+      "conservative": 1399.8390703391267,
+      "delta": -26.76984777028315,
+      "rank_before": 1,
+      "rank": 1
+    },
+    {
+      "name": "Rayan Rizwan",
+      "new": false,
+      "conservative_before": 1372.001197870136,
+      "conservative": 1366.9967809596747,
+      "delta": -5.004416910461259,
+      "rank_before": 2,
+      "rank": 2
+    },
+    {
+      "name": "David Oh",
+      "new": false,
+      "conservative_before": 1314.6055198825818,
+      "conservative": 1310.3768750278755,
+      "delta": -4.228644854706317,
+      "rank_before": 3,
+      "rank": 3
+    },
+    {
+      "name": "Ryuta Uchida",
+      "new": false,
+      "conservative_before": 1275.7321455552883,
+      "conservative": 1267.5194678838275,
+      "delta": -8.212677671460824,
+      "rank_before": 4,
+      "rank": 4
+    },
+    {
+      "name": "Ryuya Yonekura",
+      "new": false,
+      "conservative_before": 1250.0053270302765,
+      "conservative": 1239.6191115372455,
+      "delta": -10.386215493030932,
+      "rank_before": 5,
+      "rank": 5
+    },
+    {
+      "name": "Michael Gong",
+      "new": false,
+      "conservative_before": 1227.0782403033113,
+      "conservative": 1223.3607465152324,
+      "delta": -3.7174937880788548,
+      "rank_before": 6,
+      "rank": 6
+    },
+    {
+      "name": "Gio Qiao",
+      "new": false,
+      "conservative_before": 1209.5919981670813,
+      "conservative": 1216.7722932032782,
+      "delta": 7.180295036196867,
+      "rank_before": 7,
+      "rank": 7
+    },
+    {
+      "name": "Mia Mozgovaya",
+      "new": false,
+      "conservative_before": 1169.866693000352,
+      "conservative": 1182.0048547290512,
+      "delta": 12.138161728699288,
+      "rank_before": 11,
+      "rank": 8
+    },
+    {
+      "name": "Calen Joseph",
+      "new": false,
+      "conservative_before": 1207.6296152369716,
+      "conservative": 1175.697771348645,
+      "delta": -31.93184388832674,
+      "rank_before": 8,
+      "rank": 9
+    },
+    {
+      "name": "Weiju Wang",
+      "new": false,
+      "conservative_before": 1170.8574395904827,
+      "conservative": 1171.9560340845012,
+      "delta": 1.0985944940184709,
+      "rank_before": 10,
+      "rank": 10
+    },
+    {
+      "name": "Remi Abilock",
+      "new": false,
+      "conservative_before": 1181.3192776725668,
+      "conservative": 1158.876020385778,
+      "delta": -22.44325728678882,
+      "rank_before": 9,
+      "rank": 11
+    },
+    {
+      "name": "Bryan Fu",
+      "new": false,
+      "conservative_before": 1113.8190803977297,
+      "conservative": 1104.0056545978705,
+      "delta": -9.81342579985926,
+      "rank_before": 13,
+      "rank": 13
+    },
+    {
+      "name": "Nishant Mondal",
+      "new": false,
+      "conservative_before": 1093.7359717269,
+      "conservative": 1079.8516148384533,
+      "delta": -13.884356888446746,
+      "rank_before": 14,
+      "rank": 14
+    },
+    {
+      "name": "Andrew Shan",
+      "new": false,
+      "conservative_before": 996.8047906734523,
+      "conservative": 1029.999040826971,
+      "delta": 33.194250153518624,
+      "rank_before": 15,
+      "rank": 15
+    },
+    {
+      "name": "Logan Kwan",
+      "new": false,
+      "conservative_before": 995.7491094136728,
+      "conservative": 989.6575798012223,
+      "delta": -6.091529612450586,
+      "rank_before": 16,
+      "rank": 16
+    },
+    {
+      "name": "David Lin",
+      "new": false,
+      "conservative_before": 929.6338897848573,
+      "conservative": 918.6881427591461,
+      "delta": -10.94574702571117,
+      "rank_before": 17,
+      "rank": 17
+    }
+  ]
 }

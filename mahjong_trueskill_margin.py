@@ -76,7 +76,7 @@ def load_games(paths):
         df = pd.read_csv(path, encoding="utf-8-sig")
         for _, r in df.iterrows():
             chombos = [
-                int(r[f"{p} chombos"]) if f"{p} chombos" in df.columns and pd.notna(r[f"{p} chombos"]) else 0
+                int(r[f"{p} place chombos"]) if f"{p} place chombos" in df.columns and pd.notna(r[f"{p} place chombos"]) else 0
                 for p in PLACES
             ]
             raw.append((parse_time(r["Timestamp"]), order, int(r["Game ID"]), r["Game length"],
