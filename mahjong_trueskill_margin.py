@@ -31,7 +31,7 @@ Requires: pandas, trueskill   (pip install pandas trueskill)
 import argparse
 import re
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, field 
 
 import pandas as pd
 import trueskill as ts
@@ -43,6 +43,7 @@ _ANON = re.compile(r"^\((non|not) ?uw\)(\s*\[username\])?$", re.I)   # placehold
 MU0, SIGMA0 = 25.0, 25.0 / 3
 BETA, TAU = 25.0 / 3, 25.0 / 300
 SIGMA_FLOOR = 0.5
+CHOMBO_PENALTY = 8000.0
 
 
 @dataclass
@@ -51,6 +52,7 @@ class Game:
     length: str            # "East" or "South"
     players: list          # names, 1st to 4th
     scores: list           # final scores, 1st to 4th
+    chombos: list = field(default_factory=lambda: [0, 0, 0, 0])
 
 
 # ----------------------------------------------------------------------------
@@ -73,15 +75,20 @@ def load_games(paths):
     for order, path in enumerate(paths):
         df = pd.read_csv(path, encoding="utf-8-sig")
         for _, r in df.iterrows():
+            chombos = [
+                int(r[f"{p} chombos"]) if f"{p} chombos" in df.columns and pd.notna(r[f"{p} chombos"]) else 0
+                for p in PLACES
+            ]
             raw.append((parse_time(r["Timestamp"]), order, int(r["Game ID"]), r["Game length"],
                         [str(r[f"{p} place name"]).strip() for p in PLACES],
-                        [float(r[f"{p} place"]) for p in PLACES]))
+                        [float(r[f"{p} place"]) for p in PLACES],
+                        chombos))
     raw.sort(key=lambda x: (x[0], x[1], x[2]))
     games = []
     for gi, (t, _, _, length, names, scores) in enumerate(raw):
         # every anonymous seat becomes its own one-off player
         names = [f"anon_{gi}_{i}" if _ANON.match(n) else n for i, n in enumerate(names)]
-        games.append(Game(t, length, names, scores))
+        games.append(Game(t, length, names, scores, chombos))
     return games
 
 
@@ -179,6 +186,19 @@ def main():
     print(table.round(2).to_string(index=False))
     if a.out:
         table.round(3).to_csv(a.out, index=False)
+
+def apply_chombo_penalties(games, penalty=CHOMBO_PENALTY):
+    """Deducts `penalty * chombos[i]` per seat without changing 1st-4th order."""
+    return [
+        Game(
+            g.time,
+            g.length,
+            list(g.players),
+            [float(s) - penalty * int(c) for s, c in zip(g.scores, g.chombos or [0] * len(g.players))],
+            list(g.chombos) if g.chombos else [0] * len(g.players),
+        )
+        for g in games
+    ]
 
 
 if __name__ == "__main__":
