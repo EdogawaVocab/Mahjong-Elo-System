@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T04:17:48+00:00",
+  "generated_at": "2026-12-29T18:03:39+00:00",
   "games_used": 80,
   "sorted_by": "conservative",
   "players": [
@@ -172,8 +172,32 @@
       "conservative": 1063.8190803977297
     },
     {
-      "name": "Andrew Shan",
+      "name": "Elissa Chen",
       "rank": 15,
+      "games": 1,
+      "hanchans": 0.5,
+      "avg_place": 1.0,
+      "mu": 33.86504501145024,
+      "sigma": 6.665641524289206,
+      "chombos": 0,
+      "elo": 1854.6018004580096,
+      "conservative": 1054.724817543305
+    },
+    {
+      "name": "Kathleen Guan",
+      "rank": 16,
+      "games": 3,
+      "hanchans": 3.0,
+      "avg_place": 2.0,
+      "mu": 28.78712776430342,
+      "sigma": 5.460537908621246,
+      "chombos": 0,
+      "elo": 1651.4851105721368,
+      "conservative": 996.2205615375874
+    },
+    {
+      "name": "Andrew Shan",
+      "rank": 17,
       "games": 12,
       "hanchans": 12.0,
       "avg_place": 2.8333333333333335,
@@ -185,7 +209,7 @@
     },
     {
       "name": "Logan Kwan",
-      "rank": 16,
+      "rank": 18,
       "games": 5,
       "hanchans": 5.0,
       "avg_place": 2.6,
@@ -197,7 +221,7 @@
     },
     {
       "name": "David Lin",
-      "rank": 17,
+      "rank": 19,
       "games": 7,
       "hanchans": 7.0,
       "avg_place": 2.5714285714285716,
@@ -206,6 +230,150 @@
       "chombos": 0,
       "elo": 1476.277810738765,
       "conservative": 929.6338897848573
+    },
+    {
+      "name": "Shengchao Yang",
+      "rank": 20,
+      "games": 2,
+      "hanchans": 2.0,
+      "avg_place": 2.0,
+      "mu": 25.615944951035,
+      "sigma": 5.786106249853491,
+      "chombos": 0,
+      "elo": 1524.6377980414,
+      "conservative": 830.305048058981
+    },
+    {
+      "name": "Aiden Kim",
+      "rank": 21,
+      "games": 2,
+      "hanchans": 1.5,
+      "avg_place": 3.3333333333333335,
+      "mu": 25.437015463362638,
+      "sigma": 5.894744495625531,
+      "chombos": 0,
+      "elo": 1517.4806185345055,
+      "conservative": 810.1112790594418
+    },
+    {
+      "name": "Silver Liu",
+      "rank": 22,
+      "games": 1,
+      "hanchans": 1.0,
+      "avg_place": 1.0,
+      "mu": 28.62721242353158,
+      "sigma": 7.680369417252196,
+      "chombos": 0,
+      "elo": 1645.0884969412632,
+      "conservative": 723.4441668709997
+    },
+    {
+      "name": "Manu Suarez",
+      "rank": 23,
+      "games": 2,
+      "hanchans": 2.0,
+      "avg_place": 3.5,
+      "mu": 19.80354350490465,
+      "sigma": 5.0927874952050844,
+      "chombos": 1,
+      "elo": 1282.141740196186,
+      "conservative": 671.0072407715758
+    },
+    {
+      "name": "Carissa Willems",
+      "rank": 24,
+      "games": 1,
+      "hanchans": 1.0,
+      "avg_place": 3.0,
+      "mu": 24.465114387360813,
+      "sigma": 7.19149228286633,
+      "chombos": 0,
+      "elo": 1478.6045754944325,
+      "conservative": 615.6255015504729
+    },
+    {
+      "name": "Ske",
+      "rank": 25,
+      "games": 2,
+      "hanchans": 1.5,
+      "avg_place": 3.6666666666666665,
+      "mu": 19.84773803601222,
+      "sigma": 5.663427103393505,
+      "chombos": 0,
+      "elo": 1293.9095214404888,
+      "conservative": 614.2982690332683
+    },
+    {
+      "name": "Masakazu",
+      "rank": 26,
+      "games": 1,
+      "hanchans": 1.0,
+      "avg_place": 3.0,
+      "mu": 23.73674592223096,
+      "sigma": 7.061906857990397,
+      "chombos": 0,
+      "elo": 1449.4698368892384,
+      "conservative": 602.0410139303907
+    },
+    {
+      "name": "Quinn Bartron",
+      "rank": 27,
+      "games": 1,
+      "hanchans": 1.0,
+      "avg_place": 4.0,
+      "mu": 17.34840108628797,
+      "sigma": 6.57132315348586,
+      "chombos": 0,
+      "elo": 1193.9360434515188,
+      "conservative": 405.37726503321574
+    },
+    {
+      "name": "Robin Kim",
+      "rank": 28,
+      "games": 1,
+      "hanchans": 1.0,
+      "avg_place": 4.0,
+      "mu": 17.805958828903087,
+      "sigma": 6.7479584513879844,
+      "chombos": 0,
+      "elo": 1212.2383531561236,
+      "conservative": 402.48333898956525
+    },
+    {
+      "name": "Ethan Qin",
+      "rank": 29,
+      "games": 2,
+      "hanchans": 2.0,
+      "avg_place": 4.0,
+      "mu": 15.867262802330776,
+      "sigma": 6.29033916144555,
+      "chombos": 1,
+      "elo": 1124.690512093231,
+      "conservative": 369.84981271976517
+    },
+    {
+      "name": "Elika Wang",
+      "rank": 30,
+      "games": 1,
+      "hanchans": 1.0,
+      "avg_place": 4.0,
+      "mu": 15.54358415185765,
+      "sigma": 6.411792564819401,
+      "chombos": 0,
+      "elo": 1121.7433660743059,
+      "conservative": 352.3282582959778
+    },
+    {
+      "name": "Arya Chen",
+      "rank": 31,
+      "games": 1,
+      "hanchans": 0.5,
+      "avg_place": 4.0,
+      "mu": 16.13495498853415,
+      "sigma": 6.665641524296174,
+      "chombos": 0,
+      "elo": 1145.398199541366,
+      "conservative": 345.521216625825
     }
   ]
 }
