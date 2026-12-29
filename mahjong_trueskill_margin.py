@@ -16,6 +16,12 @@ How it works
      ordering is the same as mu. "conservative" is (mu - 3*sigma) on the same scale, which marks down
      players whose rating is still uncertain.
 
+Chombos: each recorded chombo deducts a flat amount of elo (CHOMBO_ELO, default 10) from the player's final
+elo and conservative elo. This is applied after all ratings are calculated, so it does not change placements,
+margin weights, mu, sigma or anyone else's rating. Chombo counts come from the optional columns
+"<Place> place chombos" (blank = 0). The older score-deduction hook (CHOMBO_PENALTY) is switched off (0) for
+this reason: with it on, every chombo game was forced to the maximum margin weight.
+
 East games: they already tend to have smaller score gaps, so the margin weight shrinks them
 automatically. `--east-weight` adds an extra multiplier (default 1, i.e. none). East games count as
 half a hanchan for the minimum-hanchans filter, as in the club's leaderboard script.
@@ -43,7 +49,8 @@ _ANON = re.compile(r"^\((non|not) ?uw\)(\s*\[username\])?$", re.I)   # placehold
 MU0, SIGMA0 = 25.0, 25.0 / 3
 BETA, TAU = 25.0 / 3, 25.0 / 300
 SIGMA_FLOOR = 0.5
-CHOMBO_PENALTY = 0
+CHOMBO_PENALTY = 0.0      # score points removed per chombo BEFORE rating (0 = off; see docstring)
+CHOMBO_ELO = 10.0         # elo removed per chombo AFTER rating
 
 
 @dataclass
@@ -141,7 +148,7 @@ def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=5
     """DataFrame with one row per player (anonymous seats and short histories excluded)."""
     w = margin_weights(games, clip_low, clip_high) if weighted else None
     ratings = rate_games(games, w, east_weight)
- 
+
     stats = {}
     for g in games:
         h = 1.0 if g.length == "South" else 0.5
@@ -151,7 +158,7 @@ def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=5
             s["hanchans"] += h
             s["place"] += h * (i + 1)
             s["chombos"] += int(g.chombos[i]) if g.chombos else 0
- 
+
     rows = []
     for p, s in stats.items():
         if p.startswith("anon_") or s["hanchans"] < min_hanchans:
@@ -170,7 +177,6 @@ def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=5
             "conservative": to_display(r.mu - 3 * r.sigma) - chombo_elo * s["chombos"],   # mu - 3*sigma, 1500 scale
         })
     return pd.DataFrame(rows)
- 
 
 
 def main():
@@ -184,7 +190,7 @@ def main():
     ap.add_argument("--no-weights", action="store_true", help="plain placement-only TrueSkill")
     ap.add_argument("--out", help="write the table to this CSV file")
     a = ap.parse_args()
- 
+
     games = load_games(a.csv)
     table = rate_all(apply_chombo_penalties(games, CHOMBO_PENALTY), a.clip_low, a.clip_high, a.east_weight,
                      a.min_hanchans, not a.no_weights, a.chombo_elo)
