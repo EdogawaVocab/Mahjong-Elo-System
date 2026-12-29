@@ -1,156 +1,156 @@
 {
-  "generated_at": "2026-12-28T15:38:22+00:00",
+  "generated_at": "2026-12-28T15:42:26+00:00",
   "changes": [
     {
       "name": "May Bak",
       "new": false,
-      "conservative_before": 1399.8390703391267,
-      "conservative": 1404.289768897314,
-      "delta": 4.450698558187241,
+      "conservative_before": 1404.289768897314,
+      "conservative": 1428.8996960300735,
+      "delta": 24.609927132759594,
       "rank_before": 1,
       "rank": 1
     },
     {
       "name": "Rayan Rizwan",
       "new": false,
-      "conservative_before": 1366.9967809596747,
-      "conservative": 1359.864487981522,
-      "delta": -7.132292978152691,
+      "conservative_before": 1359.864487981522,
+      "conservative": 1326.7357931821953,
+      "delta": -33.128694799326695,
       "rank_before": 2,
       "rank": 2
     },
     {
+      "name": "Ryuya Yonekura",
+      "new": false,
+      "conservative_before": 1244.0414905420862,
+      "conservative": 1269.1959298885854,
+      "delta": 25.154439346499203,
+      "rank_before": 5,
+      "rank": 3
+    },
+    {
       "name": "David Oh",
       "new": false,
-      "conservative_before": 1310.3768750278755,
-      "conservative": 1288.0365016634073,
-      "delta": -22.340373364468178,
+      "conservative_before": 1288.0365016634073,
+      "conservative": 1256.2818079130375,
+      "delta": -31.754693750369825,
       "rank_before": 3,
-      "rank": 3
+      "rank": 4
     },
     {
       "name": "Ryuta Uchida",
       "new": false,
-      "conservative_before": 1267.5194678838275,
-      "conservative": 1244.9273705936257,
-      "delta": -22.592097290201764,
+      "conservative_before": 1244.9273705936257,
+      "conservative": 1220.9466121207533,
+      "delta": -23.980758472872367,
       "rank_before": 4,
-      "rank": 4
-    },
-    {
-      "name": "Ryuya Yonekura",
-      "new": false,
-      "conservative_before": 1239.6191115372455,
-      "conservative": 1244.0414905420862,
-      "delta": 4.42237900484065,
-      "rank_before": 5,
       "rank": 5
-    },
-    {
-      "name": "Michael Gong",
-      "new": false,
-      "conservative_before": 1223.3607465152324,
-      "conservative": 1214.5642608581452,
-      "delta": -8.79648565708726,
-      "rank_before": 6,
-      "rank": 6
     },
     {
       "name": "Gio Qiao",
       "new": false,
-      "conservative_before": 1216.7722932032782,
-      "conservative": 1211.2455036037513,
-      "delta": -5.5267895995268645,
+      "conservative_before": 1211.2455036037513,
+      "conservative": 1205.9861513122128,
+      "delta": -5.259352291538562,
       "rank_before": 7,
-      "rank": 7
+      "rank": 6
     },
     {
       "name": "Weiju Wang",
       "new": false,
-      "conservative_before": 1171.9560340845012,
-      "conservative": 1178.1709331842499,
-      "delta": 6.2148990997486635,
-      "rank_before": 10,
-      "rank": 8
-    },
-    {
-      "name": "Mia Mozgovaya",
-      "new": false,
-      "conservative_before": 1182.0048547290512,
-      "conservative": 1175.6244847634819,
-      "delta": -6.3803699655693435,
+      "conservative_before": 1178.1709331842499,
+      "conservative": 1204.4700928225848,
+      "delta": 26.299159638334913,
       "rank_before": 8,
-      "rank": 9
+      "rank": 7
     },
     {
       "name": "Calen Joseph",
       "new": false,
-      "conservative_before": 1175.697771348645,
-      "conservative": 1135.4038065096438,
-      "delta": -40.29396483900109,
-      "rank_before": 9,
-      "rank": 10
+      "conservative_before": 1135.4038065096438,
+      "conservative": 1190.9058416489581,
+      "delta": 55.50203513931433,
+      "rank_before": 10,
+      "rank": 8
+    },
+    {
+      "name": "Michael Gong",
+      "new": false,
+      "conservative_before": 1214.5642608581452,
+      "conservative": 1188.2298119382724,
+      "delta": -26.334448919872784,
+      "rank_before": 6,
+      "rank": 9
     },
     {
       "name": "Remi Abilock",
       "new": false,
-      "conservative_before": 1158.876020385778,
-      "conservative": 1118.5172336472633,
-      "delta": -40.35878673851471,
+      "conservative_before": 1118.5172336472633,
+      "conservative": 1175.7232251762532,
+      "delta": 57.2059915289899,
       "rank_before": 11,
+      "rank": 10
+    },
+    {
+      "name": "Mia Mozgovaya",
+      "new": false,
+      "conservative_before": 1175.6244847634819,
+      "conservative": 1166.8658250897306,
+      "delta": -8.758659673751254,
+      "rank_before": 9,
       "rank": 11
     },
     {
       "name": "Owen Xuan",
       "new": false,
-      "conservative_before": 1120.1671378908009,
-      "conservative": 1114.4410603911617,
-      "delta": -5.726077499639132,
+      "conservative_before": 1114.4410603911617,
+      "conservative": 1105.551215050555,
+      "delta": -8.889845340606826,
       "rank_before": 12,
       "rank": 12
     },
     {
       "name": "Bryan Fu",
       "new": false,
-      "conservative_before": 1104.0056545978705,
-      "conservative": 1087.8577757122594,
-      "delta": -16.147878885611135,
+      "conservative_before": 1087.8577757122594,
+      "conservative": 1081.6520471178121,
+      "delta": -6.205728594447237,
       "rank_before": 13,
       "rank": 13
     },
     {
       "name": "Nishant Mondal",
       "new": false,
-      "conservative_before": 1079.8516148384533,
-      "conservative": 1057.4704072174825,
-      "delta": -22.381207620970827,
+      "conservative_before": 1057.4704072174825,
+      "conservative": 1053.3240406913956,
+      "delta": -4.146366526086922,
       "rank_before": 14,
       "rank": 14
     },
     {
       "name": "Andrew Shan",
       "new": false,
-      "conservative_before": 1029.999040826971,
-      "conservative": 1039.2539076598982,
-      "delta": 9.254866832927291,
+      "conservative_before": 1039.2539076598982,
+      "conservative": 1033.9489133809711,
+      "delta": -5.304994278927097,
       "rank_before": 15,
       "rank": 15
     },
     {
       "name": "Logan Kwan",
       "new": false,
-      "conservative_before": 989.6575798012223,
-      "conservative": 1009.0603212506016,
-      "delta": 19.40274144937939,
+      "conservative_before": 1009.0603212506016,
+      "conservative": 1031.3725397563226,
+      "delta": 22.31221850572092,
       "rank_before": 16,
       "rank": 16
     },
     {
       "name": "David Lin",
       "new": false,
-      "conservative_before": 918.6881427591461,
-      "conservative": 904.3635929189122,
-      "delta": -14.324549840233885,
+      "conservative_before": 904.3635929189122,
+      "conservative": 892.4316368663619,
+      "delta": -11.931956052550277,
       "rank_before": 17,
       "rank": 17
     }

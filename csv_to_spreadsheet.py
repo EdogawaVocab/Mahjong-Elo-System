@@ -63,13 +63,14 @@ def build_workbook(games, table, weights, args):
     ws = wb.active
     ws.title = "Ratings"
     ws.append(["Rank", "Player", "Games", "Hanchans", "Avg place", "mu", "sigma",
-               "Elo (1500 scale)", "Conservative elo (mu - 3*sigma)"])
+               "Elo (1500 scale)", "Conservative elo (mu - 3*sigma)", "Chombos"])
     for i, r in enumerate(table.itertuples(index=False)):
         row = i + 2
         ws.append([None, r.player, int(r.games), float(r.hanchans), float(r.avg_place),
                    float(r.mu), float(r.sigma),
-                   f"=1500+40*(F{row}-25)",
-                   f"=1500+40*((F{row}-3*G{row})-25)"])
+                   f"=1500+40*(F{row}-25)-$M$1*J{row}",
+                   f"=1500+40*((F{row}-3*G{row})-25)-$M$1*J{row}",
+                   int(r.chombos)])
         ws.cell(row=row, column=1, value=f"=RANK(I{row},$I$2:$I${len(table) + 1},0)")
     last = len(table) + 1
     style_header(ws)
@@ -82,10 +83,15 @@ def build_workbook(games, table, weights, args):
         row[6].number_format = "0.00"
         row[7].number_format = "#,##0"
         row[8].number_format = "#,##0"
-    for col, w in zip("ABCDEFGHI", [7, 24, 8, 10, 10, 9, 9, 14, 20]):
+        row[9].number_format = "0"
+    for col, w in zip("ABCDEFGHIJ", [7, 24, 8, 10, 10, 9, 9, 14, 20, 10]):
         ws.column_dimensions[col].width = w
+    ws["L1"], ws["M1"] = "Elo penalty per chombo", args.chombo_elo
+    ws["L1"].font = BODY_FONT
+    ws["M1"].font = Font(name="Arial", size=10, color="0000FF")      # blue = editable input
+    ws.column_dimensions["L"].width = 22
     ws.freeze_panes = "C2"
-    ws.auto_filter.ref = f"A1:I{last}"
+    ws.auto_filter.ref = f"A1:J{last}"
 
     # ---- Games -------------------------------------------------------------
     wg = wb.create_sheet("Games")
@@ -122,6 +128,9 @@ def build_workbook(games, table, weights, args):
           "Weights are on the Games sheet."), False),
         ("Elo (1500 scale) = 1500 + 40 x (mu - 25); a new player is 1500. The conservative elo uses mu - 3 x sigma, "
          "so players with few games are marked down until the system is more certain about them.", False),
+        (f"Chombos: each recorded chombo takes {args.chombo_elo:g} off both elo and conservative elo, applied after the rating is "
+         "calculated, so it does not change placements, margin weights, mu, sigma or anyone else's rating. The penalty is "
+         "the blue cell M1 on the Ratings sheet; the Chombos column holds each player's total.", False),
         ("mu, sigma, games and hanchans are values computed by the script. Elo, conservative elo and rank are "
          "formulas. Anonymous '(Not uw)' seats are treated as one-off players and not listed.", False),
         ("With a small number of games, ratings are mostly provisional: rating gaps of a few dozen points are "
@@ -143,6 +152,7 @@ def main():
     ap.add_argument("--clip-low", type=float, default=0.5, help="lowest margin weight before rescaling")
     ap.add_argument("--clip-high", type=float, default=1.5, help="highest margin weight before rescaling")
     ap.add_argument("--east-weight", type=float, default=1.0, help="extra multiplier for East games")
+    ap.add_argument("--chombo-elo", type=float, default=mtm.CHOMBO_ELO, help="elo deducted per chombo, after rating (0 = off)")
     ap.add_argument("--no-weights", action="store_true", help="plain placement-only TrueSkill, no margin weights")
     args = ap.parse_args()
 
@@ -151,10 +161,11 @@ def main():
     if not games:
         sys.exit("No games found in the input.")
 
+    rated_games = mtm.apply_chombo_penalties(games, penalty=mtm.CHOMBO_PENALTY)   # no-op while CHOMBO_PENALTY is 0
     weights = ([1.0] * len(games) if args.no_weights
-               else mtm.margin_weights(games, args.clip_low, args.clip_high))
-    table = mtm.rate_all(games, args.clip_low, args.clip_high, args.east_weight,
-                         args.min_hanchans, weighted=not args.no_weights)
+               else mtm.margin_weights(rated_games, args.clip_low, args.clip_high))
+    table = mtm.rate_all(rated_games, args.clip_low, args.clip_high, args.east_weight,
+                         args.min_hanchans, weighted=not args.no_weights, chombo_elo=args.chombo_elo)
     table = table.sort_values("conservative", ascending=False).reset_index(drop=True)
 
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.csv[0])), "ratings.xlsx")

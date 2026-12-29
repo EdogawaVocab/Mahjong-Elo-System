@@ -43,7 +43,7 @@ _ANON = re.compile(r"^\((non|not) ?uw\)(\s*\[username\])?$", re.I)   # placehold
 MU0, SIGMA0 = 25.0, 25.0 / 3
 BETA, TAU = 25.0 / 3, 25.0 / 300
 SIGMA_FLOOR = 0.5
-CHOMBO_PENALTY = 999999.0
+CHOMBO_PENALTY = 0
 
 
 @dataclass
@@ -136,20 +136,22 @@ def to_display(mu):
     return 1500 + 40 * (mu - MU0)
 
 
-def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=5.0, weighted=True):
+def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=5.0, weighted=True,
+             chombo_elo=CHOMBO_ELO):
     """DataFrame with one row per player (anonymous seats and short histories excluded)."""
     w = margin_weights(games, clip_low, clip_high) if weighted else None
     ratings = rate_games(games, w, east_weight)
-
+ 
     stats = {}
     for g in games:
         h = 1.0 if g.length == "South" else 0.5
         for i, p in enumerate(g.players):
-            s = stats.setdefault(p, {"games": 0, "hanchans": 0.0, "place": 0.0})
+            s = stats.setdefault(p, {"games": 0, "hanchans": 0.0, "place": 0.0, "chombos": 0})
             s["games"] += 1
             s["hanchans"] += h
             s["place"] += h * (i + 1)
-
+            s["chombos"] += int(g.chombos[i]) if g.chombos else 0
+ 
     rows = []
     for p, s in stats.items():
         if p.startswith("anon_") or s["hanchans"] < min_hanchans:
@@ -162,10 +164,13 @@ def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=5
             "avg_place": s["place"] / s["hanchans"],
             "mu": r.mu,
             "sigma": r.sigma,
-            "elo": to_display(r.mu),
-            "conservative": to_display(r.mu - 3 * r.sigma),   # mu - 3*sigma on the same 1500 scale
+            "chombos": int(s["chombos"]),
+            # the chombo deduction comes off after the rating is calculated; it never feeds back into mu or sigma
+            "elo": to_display(r.mu) - chombo_elo * s["chombos"],
+            "conservative": to_display(r.mu - 3 * r.sigma) - chombo_elo * s["chombos"],   # mu - 3*sigma, 1500 scale
         })
     return pd.DataFrame(rows)
+ 
 
 
 def main():
@@ -175,12 +180,14 @@ def main():
     ap.add_argument("--clip-high", type=float, default=1.5, help="highest allowed game weight before rescaling")
     ap.add_argument("--east-weight", type=float, default=1.0, help="extra multiplier for East games")
     ap.add_argument("--min-hanchans", type=float, default=5, help="hide players below this many hanchans")
+    ap.add_argument("--chombo-elo", type=float, default=CHOMBO_ELO, help="elo deducted per chombo, after rating (0 = off)")
     ap.add_argument("--no-weights", action="store_true", help="plain placement-only TrueSkill")
     ap.add_argument("--out", help="write the table to this CSV file")
     a = ap.parse_args()
-
+ 
     games = load_games(a.csv)
-    table = rate_all(games, a.clip_low, a.clip_high, a.east_weight, a.min_hanchans, not a.no_weights)
+    table = rate_all(apply_chombo_penalties(games, CHOMBO_PENALTY), a.clip_low, a.clip_high, a.east_weight,
+                     a.min_hanchans, not a.no_weights, a.chombo_elo)
     table = table.sort_values("elo", ascending=False)
     print(f"{len(games)} games, {games[0].time:%Y-%m-%d} to {games[-1].time:%Y-%m-%d}")
     print(table.round(2).to_string(index=False))

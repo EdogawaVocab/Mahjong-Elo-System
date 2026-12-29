@@ -88,5 +88,10 @@ def fetch_games(base_id=None, token=None, games_table="Games", players_table="Pl
                for r in fetch_records(base_id, players_table, token)}
     recs = fetch_records(base_id, games_table, token,
                          {"sort[0][field]": "Timestamp", "sort[0][direction]": "asc"}, view = view)
+    if not any(f"{p} place chombos" in r["fields"] for r in recs for p in PLACES):
+        print("Warning: none of the games has a chombo field. If you expected chombos, read from the view that "
+              "shows them (--airtable-view or $AIRTABLE_VIEW); otherwise every player is treated as chombo-free.")
+    if view:
+        print(f"Read {len(recs)} games from view '{view}' (a filtered view would silently leave games out).")
     
     return records_to_games(recs, players)

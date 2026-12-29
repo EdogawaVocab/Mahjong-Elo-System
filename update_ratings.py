@@ -64,11 +64,14 @@ def main():
     ap.add_argument("--clip-low", type=float, default=0.5)
     ap.add_argument("--clip-high", type=float, default=1.5)
     ap.add_argument("--east-weight", type=float, default=1.0)
-    ap.add_argument("--airtable-view", default=None, help="optional Airtable view name or ID (e.g. 'Detailed view')")
-
+    ap.add_argument("--airtable-view", default=os.environ.get("AIRTABLE_VIEW"),
+                    help="Airtable view name or ID to read games from (default: $AIRTABLE_VIEW). The chombo columns are "
+                         "only filled in the Detailed view, and only records visible in the view are returned.")
+    ap.add_argument("--chombo-elo", type=float, default=mtm.CHOMBO_ELO, help="elo deducted per chombo, after rating (0 = off)")
+ 
     args = ap.parse_args()
     args.sort_by, args.no_weights = "conservative", False     # what build_workbook expects
-
+ 
     if args.from_csv:
         games = mtm.load_games(args.from_csv)
         skipped = []
@@ -80,36 +83,39 @@ def main():
     if skipped:
         print(f"Warning: skipped {len(skipped)} incomplete Airtable rows: {', '.join(skipped[:5])}"
               + (" ..." if len(skipped) > 5 else ""))
-
+ 
     rated_games = mtm.apply_chombo_penalties(games, penalty=mtm.CHOMBO_PENALTY)
-
+ 
     weights = mtm.margin_weights(rated_games, args.clip_low, args.clip_high)
-    table = mtm.rate_all(rated_games, args.clip_low, args.clip_high, args.east_weight, args.min_hanchans)
+    table = mtm.rate_all(rated_games, args.clip_low, args.clip_high, args.east_weight, args.min_hanchans,
+                         chombo_elo=args.chombo_elo)
     table = table.sort_values("conservative", ascending=False).reset_index(drop=True)
-
+ 
     players = [{"name": r.player, "rank": i + 1, "games": int(r.games), "hanchans": float(r.hanchans),
-                "avg_place": float(r.avg_place), "mu": float(r.mu), "sigma": float(r.sigma),
+                "avg_place": float(r.avg_place), "mu": float(r.mu), "sigma": float(r.sigma), "chombos": int(r.chombos),
                 "elo": float(r.elo), "conservative": float(r.conservative)}
                for i, r in enumerate(table.itertuples(index=False))]
-
+ 
     os.makedirs(args.out_dir, exist_ok=True)
     path = lambda name: os.path.join(args.out_dir, name)
-
+ 
     previous = []
     if os.path.exists(path("ratings.json")):
         with open(path("ratings.json"), encoding="utf-8") as fh:
             previous = json.load(fh)["players"]
         write_json_atomic(path("ratings_prev.json"), {"players": previous})
-
+ 
     snapshot = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "games_used": len(games), "sorted_by": "conservative", "players": players}
     write_json_atomic(path("ratings.json"), snapshot)
     changes = compute_changes(previous, players) if previous else []
     write_json_atomic(path("changes.json"), {"generated_at": snapshot["generated_at"], "changes": changes})
     build_workbook(games, table, weights, args).save(path("ratings.xlsx"))
-
+ 
     print(f"Rated {len(games)} games; {len(players)} players listed; {len(changes)} changes since last run "
           f"-> {args.out_dir}/")
+ 
+ 
 
 
 if __name__ == "__main__":
