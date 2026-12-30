@@ -28,7 +28,7 @@ PLACES = ["First", "Second", "Third", "Fourth"]
 _ANON = re.compile(r"^\((non|not) ?uw\)(\s*\[username\])?$", re.I)
 
 MU0, SIGMA0 = 25.0, 25.0 / 3
-BETA, TAU = 25.0 / 3, 25.0 / 300
+BETA, TAU = 12.3, 25.0 / 300
 SIGMA_FLOOR = 0.5
 CHOMBO_PENALTY = 0.0
 CHOMBO_ELO = 10.0
