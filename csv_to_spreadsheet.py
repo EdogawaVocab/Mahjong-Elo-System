@@ -162,10 +162,14 @@ def main():
         sys.exit("No games found in the input.")
 
     rated_games = mtm.apply_chombo_penalties(games, penalty=mtm.CHOMBO_PENALTY)   # no-op while CHOMBO_PENALTY is 0
-    weights = ([1.0] * len(games) if args.no_weights
-               else mtm.margin_weights(rated_games, args.clip_low, args.clip_high))
+    if args.no_weights:
+        weights = [1.0] * len(games)
+    else:
+        pair_weights = mtm.pairwise_margin_weights(games, args.clip_low, args.clip_high)
+        weights = mtm.game_weight_summaries(pair_weights)
     table = mtm.rate_all(rated_games, args.clip_low, args.clip_high, args.east_weight,
-                         args.min_hanchans, weighted=not args.no_weights, chombo_elo=args.chombo_elo)
+                         args.min_hanchans, weighted=not args.no_weights, chombo_elo=args.chombo_elo,
+                         raw_games=games)
     table = table.sort_values("conservative", ascending=False).reset_index(drop=True)
 
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.csv[0])), "ratings.xlsx")
