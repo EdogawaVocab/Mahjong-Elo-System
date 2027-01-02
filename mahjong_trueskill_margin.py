@@ -171,7 +171,7 @@ def to_display(mu):
     return 1500 + 40 * (mu - MU0)
 
 
-def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=5.0, weighted=True,
+def rate_all(games, clip_low=0.5, clip_high=1.5, east_weight=1.0, min_hanchans=0.0, weighted=True,
              chombo_elo=CHOMBO_ELO, raw_games=None):
     """DataFrame with one row per player (anonymous seats and short histories excluded)."""
     weight_source = raw_games if raw_games is not None else games
